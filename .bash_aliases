@@ -57,6 +57,7 @@ alias dotfiles='env git --git-dir=$HOME/.dotfiles/ --work-tree=$HOME'
 alias beep='$(speaker-test -t sine -f 1000 -l 1 & sleep .2 && kill -9 $!)'
 alias rsync-to-raid='rsync --verbose --archive --no-owner --no-group --progresss'
 alias requirements-nix-shell='nix-shell $(sed "s/^/-p python3Packages./g" requirements.txt)'
+alias yt-vlc='yt-dlp -f "bv*+ba/b" -o - "$1" | vlc -'
 
 # observability
 alias ml='mount | grep -vE "(^nsfs|\s+on\s+/snap/)" | column -t'
