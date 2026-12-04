@@ -57,7 +57,6 @@ alias dotfiles='env git --git-dir=$HOME/.dotfiles/ --work-tree=$HOME'
 alias beep='$(speaker-test -t sine -f 1000 -l 1 & sleep .2 && kill -9 $!)'
 alias rsync-to-raid='rsync --verbose --archive --no-owner --no-group --progresss'
 alias requirements-nix-shell='nix-shell $(sed "s/^/-p python3Packages./g" requirements.txt)'
-alias yt-vlc='yt-dlp -f "bv*+ba/b" -o - "$1" | vlc -'
 
 # observability
 alias ml='mount | grep -vE "(^nsfs|\s+on\s+/snap/)" | column -t'
@@ -93,6 +92,7 @@ maxprio() {
 	sudo ionice -c 1 -n 0 -p $p || echo "ionice failed."
 }
 dl() { wget -nv -bcT 10 -a wget.log "$(echo $@ | sed 's/?.*$//g')"; }
+yt-vlc() { yt-dlp --format "best.2/best" --output - $@ | vlc --play-and-exit -; }
 
 
 # cvlc local network streaming
