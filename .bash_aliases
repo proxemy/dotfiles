@@ -92,7 +92,10 @@ maxprio() {
 	sudo ionice -c 1 -n 0 -p $p || echo "ionice failed."
 }
 dl() { wget -nv -bcT 10 -a wget.log "$(echo $@ | sed 's/?.*$//g')"; }
-yt-vlc() { yt-dlp --format "best.2/best" --output - $@ | vlc --play-and-exit -; }
+yt-vlc() {
+	yt-dlp --format "best.2/best" --hls-use-mpegts --output - $@ \
+	| vlc --play-and-exit --no-one-instance --no-loop --no-repeat -;
+}
 
 
 # cvlc local network streaming
